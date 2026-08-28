@@ -44,3 +44,32 @@ a.model-link { color:#0056b3; text-decoration:underline; }
 .pcat-ac-note.invalid { color:#8c1c13; }
 .side-panel input.is-valid { border-color:#3f9b4f; }
 .side-panel input.is-invalid { border-color:#c0392b; }
+
+/* Mobile navbar. Below Bootstrap's lg breakpoint the Portal and Documentation
+   links collapse behind the hamburger. customize.css scales the root font size
+   down to 6px on phones, so Bootstrap's rem-sized toggler comes out too small to
+   tap and needs explicit pixel sizing. The 10rem desktop tiles become full-width
+   rows once the menu is open. */
+@media (max-width: 991.98px) {
+  #pcat-nav-toggle {
+    padding: 8px 10px;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  #pcat-nav-toggle .navbar-toggler-icon {
+    width: 26px;
+    height: 26px;
+  }
+  #collapsibleNavbar .menu {
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  #collapsibleNavbar .menu-item {
+    width: 100%;
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 10px 14px;
+  }
+  #collapsibleNavbar .menu svg {
+    font-size: 17px;
+  }
+}

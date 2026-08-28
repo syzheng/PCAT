@@ -286,6 +286,10 @@
       <span class="title-special">P</span>DX for <span class="title-special">C</span>hildhood c
       <span class="title-special">A</span>ncer <span class="title-special">T</span>herapeutics</span></a>
   </div>
+  <button class="navbar-toggler" type="button" id="pcat-nav-toggle"
+    aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
   <div class="collapse navbar-collapse" id="collapsibleNavbar">
     <ol class="menu navbar-nav ml-auto">
       <a href="analysis.html"><li class="menu-item text-center"><div>
@@ -308,6 +312,17 @@
     if (top) top.innerHTML = navbar();
     const bot = document.getElementById('pcat-footer');
     if (bot) bot.innerHTML = footer();
+    // Below Bootstrap's lg breakpoint the nav links collapse behind the hamburger.
+    // Bootstrap's own collapse plugin needs jQuery, which this site does not load,
+    // so toggle the class directly.
+    const tog = document.getElementById('pcat-nav-toggle');
+    const menu = document.getElementById('collapsibleNavbar');
+    if (tog && menu) {
+      tog.addEventListener('click', function () {
+        const open = menu.classList.toggle('show');
+        tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
   }
 
   global.PCAT = { loadTable, loadJSON, renderTable, renderDetail, message, param, chrome, esc, autocomplete };
