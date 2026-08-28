@@ -1,0 +1,15 @@
+# Whitelist model: ignore everything at the root, then re-admit only what ships.
+# Portal_backup/ (934 MB, read-only record), data/ (399 MB raw source) and Paper/
+# must never enter history -- they would blow past GitHub's limits and could not be
+# removed from a pushed public repo without rewriting history.
+#
+# .claude/ (internal project notes) and build/ (export pipeline) are also left out
+# by default; this repo is public. Re-admit either deliberately.
+/*
+
+!/.gitignore
+!/.github/
+!/site/
+
+# Never, anywhere.
+.DS_Store

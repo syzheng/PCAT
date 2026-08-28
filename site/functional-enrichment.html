@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functional enrichment - PCAT</title>
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/animate.min.css">
+<link rel="stylesheet" href="assets/css/customize.css">
+<link rel="stylesheet" href="assets/css/pcat.css">
+</head>
+<body>
+<div class="container" style="padding:0;">
+  <div id="pcat-navbar"></div>
+  <div class="card mt-3">
+    <div class="card-header"><h3>Functional enrichment analysis through enrichr</h3></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card card-body bg-light side-panel">
+            <label for="library">Choose a database:</label>
+            <select id="library"></select>
+
+            <label for="genes">Gene signature:</label>
+            <textarea id="genes" rows="5" class="w-100" spellcheck="false"
+              placeholder="Please input valid gene names"></textarea>
+            <a href="#" id="example" class="d-block mb-2">Example genes</a>
+            <p class="small text-muted mb-2">Example genes are referred by:
+              <a href="https://www.ncbi.nlm.nih.gov/pubmed/27165744" target="_blank"
+                 rel="noopener">Zheng et al. Cancer Cell</a></p>
+
+            <button id="run" class="btn btn-danger" disabled>NOT RUNNABLE</button>
+
+            <div class="pcat-tip mt-3">
+              <strong>Tips</strong>
+              <ul>
+                <li>Terms are sent to Enrichr at maayanlab.cloud from your browser; nothing is stored here</li>
+                <li>Only terms with a raw p-value below 0.1 are listed</li>
+                <li>Genes are matched by Enrichr, not against the pCAT expression list, so any human symbol is accepted</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div id="status"></div>
+          <div id="results"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-center">
+      <button id="downloadData" class="btn btn-success btn-sm" disabled>Download Data</button>
+    </div>
+  </div>
+  <div id="pcat-footer"></div>
+</div>
+<script src="assets/js/fontawesome_all.min.js"></script>
+<script src="assets/js/pcat.js"></script>
+<script src="assets/js/plots.js"></script>
+<script src="assets/js/functional-enrichment.js"></script>
+</body>
+</html>

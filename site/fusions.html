@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gene Fusions: - PCAT</title>
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/animate.min.css">
+<link rel="stylesheet" href="assets/css/customize.css">
+<link rel="stylesheet" href="assets/css/pcat.css">
+</head>
+<body data-page="all">
+<div class="container" style="padding:0;">
+  <div id="pcat-navbar"></div>
+  <div class="card mt-3">
+    <div class="card-header"><h3 id="heading">Gene Fusions:</h3></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card card-body bg-light side-panel">
+            <label for="db">Choose a database:</label>
+            <select id="db">
+              <option value="pptc">pptc (PDX models)</option>
+              <option value="target">target (patient tumours)</option>
+            </select>
+            <label for="donor">Donor gene:</label>
+            <div class="pcat-ac-wrap"><input type="text" id="donor" placeholder="Any gene" autocomplete="off" spellcheck="false"></div>
+            <label for="acceptor">Acceptor gene:</label>
+            <div class="pcat-ac-wrap"><input type="text" id="acceptor" placeholder="Any gene" autocomplete="off" spellcheck="false"></div>
+            <button id="reset" class="btn btn-sm btn-light mt-1">Any gene / Any gene</button>
+            <div class="pcat-tip"><strong>Tips</strong>
+              <ul>
+                <li>Leave a box empty for &ldquo;Any gene&rdquo;</li>
+                <li>Click a fusion to see its frequency by disease</li>
+                <li>Click a sample or gene for all of its fusions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9"><div id="status"></div><div id="results"></div></div>
+      </div>
+    </div>
+    <div class="card-footer text-center">
+      <button id="download" class="btn btn-success btn-sm" disabled>Download Data</button>
+    </div>
+  </div>
+  <div id="pcat-footer"></div>
+</div>
+<script src="assets/js/fontawesome_all.min.js"></script>
+<script src="assets/js/pcat.js"></script>
+<script src="assets/js/fusion.js"></script>
+</body>
+</html>

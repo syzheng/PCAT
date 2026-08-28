@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gene-gene correlation - PCAT</title>
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/animate.min.css">
+<link rel="stylesheet" href="assets/css/customize.css">
+<link rel="stylesheet" href="assets/css/pcat.css">
+</head>
+<body>
+<div class="container" style="padding:0;">
+  <div id="pcat-navbar"></div>
+  <div class="card mt-3">
+    <div class="card-header"><h3>Gene-gene correlation</h3></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card card-body bg-light side-panel">
+            <label for="method">Choose a correlation method:</label>
+            <select id="method">
+              <option value="pearson">pearson</option>
+              <option value="spearman">spearman</option>
+            </select>
+
+            <label for="db">Choose a database:</label>
+            <select id="db"><option value="pptc">pptc</option></select>
+
+            <label for="disease">Choose a disease:</label>
+            <select id="disease"></select>
+
+            <label for="gene1">Choose the first gene:</label>
+            <div class="pcat-ac-wrap">
+              <input type="text" id="gene1" autocomplete="off" spellcheck="false"
+                     placeholder="Enter gene, eg: EGFR">
+            </div>
+            <a href="#" id="example" class="d-block mb-3">Example</a>
+
+            <label for="gene2">Choose the second gene:</label>
+            <div class="pcat-ac-wrap">
+              <input type="text" id="gene2" autocomplete="off" spellcheck="false"
+                     placeholder="Enter gene, eg: BRCA2">
+            </div>
+
+            <div class="form-check" id="zBox"><input class="form-check-input" type="checkbox" id="zScore">
+              <label class="form-check-label" for="zScore">remove tissue effect</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="logScale">
+              <label class="form-check-label" for="logScale">log2 scale</label></div>
+
+            <div class="pcat-tip">
+              <strong>Tips</strong>
+              <ul>
+                <li>When "remove tissue effect" is selected, gene expression in each
+                    disease cohort is z-score transformed, so lineage specific
+                    expression patterns are removed before correlation analysis.
+                    This option is only relevant when the pan-cancer dataset is used.</li>
+                <li>The original portal also offered a "top correlated genes" mode.
+                    It scanned the whole matrix per query and needed a server, so it
+                    is not part of this build.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div id="status"></div>
+          <div id="plot" style="height:640px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-center">
+      <button id="downloadPlot" class="btn btn-primary btn-sm" disabled>Download SVG</button>
+      <button id="downloadData" class="btn btn-success btn-sm" disabled>Download Data</button>
+    </div>
+  </div>
+  <div id="pcat-footer"></div>
+</div>
+<script src="assets/js/fontawesome_all.min.js"></script>
+<script src="assets/js/plotly.min.js"></script>
+<script src="assets/js/pcat.js"></script>
+<script src="assets/js/expression.js"></script>
+<script src="assets/js/plots.js"></script>
+<script src="assets/js/gene-correlation.js"></script>
+</body>
+</html>

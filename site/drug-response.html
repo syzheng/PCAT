@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug response - PCAT</title>
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/animate.min.css">
+<link rel="stylesheet" href="assets/css/customize.css">
+<link rel="stylesheet" href="assets/css/pcat.css">
+</head>
+<body>
+<div class="container" style="padding:0;">
+  <div id="pcat-navbar"></div>
+  <div class="card mt-3">
+    <div class="card-header"><h3>Preclinical response:</h3></div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card card-body bg-light side-panel">
+            <label for="disease">Choose a disease:</label>
+            <select id="disease"></select>
+
+            <label for="gene">Choose a gene:</label>
+            <div class="pcat-ac-wrap">
+              <input type="text" id="gene" autocomplete="off" spellcheck="false"
+                     placeholder="Enter gene, eg: EGFR">
+            </div>
+            <a href="#" id="example" class="d-block mb-3">Example</a>
+
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="noMut">
+              <label class="form-check-label" for="noMut">remove mutation indicators</label></div>
+
+            <label for="minSize">Minimum size of the box to be shown: <span id="minSizeVal">1</span></label>
+            <input type="range" id="minSize" min="1" max="10" value="1" class="w-100">
+
+            <label for="drug">Choose a drug:</label>
+            <select id="drug"></select>
+
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="logScale">
+              <label class="form-check-label" for="logScale">log2 scale</label></div>
+
+            <div id="mechanism" class="pcat-tip"></div>
+
+            <div class="pcat-tip">
+              <strong>The annotation for the numbers are:</strong>
+              <ul>
+                <li>PD1 &ndash; Progressive Disease 1</li>
+                <li>PD2 &ndash; Progressive Disease 2</li>
+                <li>SD &ndash; Stable Disease</li>
+                <li>PR &ndash; Partial Response</li>
+                <li>CR &ndash; Complete Response</li>
+                <li>MCR &ndash; Maintained Complete Response</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div id="status"></div>
+          <div id="plot" style="height:640px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-center">
+      <button id="downloadPlot" class="btn btn-primary btn-sm" disabled>Download SVG</button>
+      <button id="downloadData" class="btn btn-success btn-sm" disabled>Download Data</button>
+    </div>
+  </div>
+  <div id="pcat-footer"></div>
+</div>
+<script src="assets/js/fontawesome_all.min.js"></script>
+<script src="assets/js/plotly.min.js"></script>
+<script src="assets/js/pcat.js"></script>
+<script src="assets/js/expression.js"></script>
+<script src="assets/js/plots.js"></script>
+<script src="assets/js/drug-response.js"></script>
+</body>
+</html>
