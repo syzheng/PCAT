@@ -7,39 +7,139 @@
 <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
 <link rel="stylesheet" href="assets/css/bootstrap.min.css">
 <link rel="stylesheet" href="assets/css/animate.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap">
 <link rel="stylesheet" href="assets/css/customize.css">
 <link rel="stylesheet" href="assets/css/pcat.css">
 </head>
 <body>
-<div class="container" style="padding:0;">
-  <div id="pcat-navbar"></div>
-  <div class="card mt-3">
-    <div class="card-header"><h3>Portal</h3></div>
-    <div class="card-body">
-      <h5 class="mt-4">Resources</h5>
-      <ul>
-        <li><a href="pdx-search.html">PDX search</a> &mdash; search models by clinical feature, mutation, fusion, or drug</li>
-        <li><a href="fusions.html">Fusion zoom-in</a> &mdash; browse fusion calls by donor or acceptor gene</li>
-      </ul>
-      <h5 class="mt-4">Single gene analysis</h5>
-      <ul>
-        <li><a href="expression-clinical.html">Expression vs clinical parameters</a> &mdash; expression of one gene across clinical features</li>
-        <li><a href="gene-correlation.html">Gene-gene correlation</a> &mdash; expression of two genes against each other</li>
-        <li><a href="expression-genetic.html">Expression vs genetic change</a> &mdash; expression against mutation or copy number of the same gene</li>
-        <li><a href="drug-response.html">Drug response</a> &mdash; expression against preclinical response to one drug</li>
-      </ul>
-      <h5 class="mt-4">Multiple genes analysis</h5>
-      <ul>
-        <li><a href="gene-heatmap.html">Heatmap visualization</a> &mdash; expression of a gene signature across samples, with a clinical overlay</li>
-        <li><a href="pairwise-correlation.html">Pairwise correlation</a> &mdash; correlation of every gene pair in a signature</li>
-        <li><a href="functional-enrichment.html">Functional enrichment</a> &mdash; Enrichr over a gene signature</li>
-      </ul>
+<div id="pcat-navbar"></div>
+
+<div class="portal-band">
+  <div class="container portal-band-inner">
+    <div>
+      <h1>Analysis portal</h1>
+      <div class="portal-sub">Nine tools over the PPTC pediatric PDX cohort. Most of them begin with a gene.</div>
+    </div>
+    <div class="portal-entry">
+      <label for="portal-gene">Start with a gene</label>
+      <div class="portal-fields">
+        <input type="text" id="portal-gene" placeholder="e.g. MYCN" autocomplete="off"
+               spellcheck="false" aria-describedby="portal-gene-hint">
+        <button type="button" id="portal-go">Continue</button>
+      </div>
+      <div class="portal-hint" id="portal-gene-hint">51,968 genes in the PPTC expression store</div>
     </div>
   </div>
-  <div id="pcat-footer"></div>
 </div>
+
+<div class="container portal-cols">
+  <div class="portal-rail">
+    <div class="portal-cap">On this page</div>
+    <div class="portal-jump">
+      <a href="#resources">Resources<span>2</span></a>
+      <a href="#single-gene">Single gene analysis<span>4</span></a>
+      <a href="#multiple-genes">Multiple genes analysis<span>3</span></a>
+    </div>
+    <div class="portal-cap">PPTC dataset</div>
+    <div class="portal-facts">
+      <div><b>325</b> PDX models</div>
+      <div><b>244</b> with RNA-seq</div>
+      <div><b>79</b> drugs tested</div>
+      <div><b>137</b> fusion calls</div>
+    </div>
+  </div>
+
+  <div class="portal-main">
+    <div class="portal-group" id="resources">
+      <div class="portal-group-head"><h2>Resources</h2><span>No gene needed</span></div>
+      <a class="portal-row" href="pdx-search.html">
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">PDX search</span>
+          <span class="portal-desc">Search the 325 models by histology, mutation, fusion or tested drug.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="portal-row" href="fusions.html">
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 14.5l5-5"/><path d="M7 12l-2 2a3.5 3.5 0 005 5l2-2"/><path d="M17 12l2-2a3.5 3.5 0 00-5-5l-2 2"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Fusion zoom-in</span>
+          <span class="portal-desc">Fusion calls by donor or acceptor gene, across PPTC and TARGET.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+
+    <div class="portal-group" id="single-gene">
+      <div class="portal-group-head"><h2>Single gene analysis</h2><span id="portal-uses">Uses the gene above</span></div>
+      <a class="portal-row" href="expression-clinical.html" data-gene-link>
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="6"/><rect x="10.5" y="6" width="3.5" height="11"/><rect x="16" y="9" width="3.5" height="8"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Expression vs clinical parameters</span>
+          <span class="portal-desc">Across tissue lineage, histopathology, stage and biospecimen type.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="portal-row" href="gene-correlation.html" data-gene-link>
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16"/><path d="M7 17l11-9"/><circle cx="8.5" cy="15" r="1.3"/><circle cx="12" cy="13.5" r="1.3"/><circle cx="15.5" cy="10.5" r="1.3"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Gene-gene correlation</span>
+          <span class="portal-desc">Against a second gene, by Pearson or Spearman.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="portal-row" href="expression-genetic.html" data-gene-link>
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3c0 6 8 12 8 18"/><path d="M16 3c0 6-8 12-8 18"/><path d="M9.2 7h5.6M8.2 11h7.6M9.2 15h5.6"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Expression vs genetic change</span>
+          <span class="portal-desc">Against somatic mutation or copy number of the same gene.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="portal-row" href="drug-response.html" data-gene-link>
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M12 8.5v7"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Drug response</span>
+          <span class="portal-desc">Against preclinical response to one of 79 drugs.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+
+    <div class="portal-group" id="multiple-genes">
+      <div class="portal-group-head"><h2>Multiple genes analysis</h2><span>Paste a gene list</span></div>
+      <a class="portal-row" href="gene-heatmap.html">
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="4.8" height="4.8"/><rect x="9.6" y="4" width="4.8" height="4.8"/><rect x="15.2" y="4" width="4.8" height="4.8"/><rect x="4" y="9.6" width="4.8" height="4.8"/><rect x="9.6" y="9.6" width="4.8" height="4.8"/><rect x="15.2" y="9.6" width="4.8" height="4.8"/><rect x="4" y="15.2" width="4.8" height="4.8"/><rect x="9.6" y="15.2" width="4.8" height="4.8"/><rect x="15.2" y="15.2" width="4.8" height="4.8"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Heatmap visualization</span>
+          <span class="portal-desc">A signature across samples, with a clinical annotation track.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="portal-row" href="pairwise-correlation.html">
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16z"/><path d="M9.3 4v16M14.6 4v16M4 9.3h16M4 14.6h16"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Pairwise correlation</span>
+          <span class="portal-desc">Every gene pair in the list, as a matrix and a sortable table.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="portal-row" href="functional-enrichment.html">
+        <span class="portal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/><path d="M12 4v2.6M12 17.4V20M4 12h2.6M17.4 12H20"/></svg></span>
+        <span class="portal-text">
+          <span class="portal-name">Functional enrichment</span>
+          <span class="portal-desc">Enrichr over the list, across pathway and ontology libraries.</span>
+        </span>
+        <span class="portal-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="pcat-footer"></div>
 <script src="assets/js/fontawesome_all.min.js"></script>
 <script src="assets/js/pcat.js"></script>
-<script>PCAT.chrome();</script>
+<script src="assets/js/portal.js"></script>
 </body>
 </html>

@@ -41,6 +41,15 @@
   el('example').onclick = e => {
     e.preventDefault(); ac1.set('BRCA1'); ac2.set('BRCA2'); draw();
   };
+
+  // A gene handed over from the portal entry field (analysis.html, ?gene=) fills
+  // the first box only; there is nothing to plot until the second is picked, and
+  // picking it fires draw() through onPick.
+  const seed = (PCAT.param('gene') || '').trim();
+  if (seed) {
+    const u = seed.toUpperCase();
+    ac1.set(store.genes.find(g => g.toUpperCase() === u) || seed);
+  }
   for (const id of ['method', 'disease', 'zScore', 'logScale']) el(id).onchange = draw;
 
   let current = null;

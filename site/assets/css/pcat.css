@@ -73,3 +73,73 @@ a.model-link { color:#0056b3; text-decoration:underline; }
     font-size: 17px;
   }
 }
+
+/* Portal page (analysis.html). Replaces the module-tile grid the Shiny portal
+   used: the modules now say what they do on the page instead of behind a modal,
+   and the entry field at the top hands a gene symbol to the single-gene ones.
+   Sized in rem against the root font size customize.css sets per breakpoint, so
+   the page scales with the rest of the site. */
+.portal-band { background: #c9660a; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+.portal-band-inner { display: flex; align-items: center; gap: 3rem; padding: 1.7rem 15px 1.85rem; }
+.portal-band h1 { color: #fff; font-size: 1.92rem; text-transform: none; margin: 0; }
+.portal-sub { color: rgba(255, 255, 255, 0.86); font-size: 1.08rem; margin-top: 0.45rem; max-width: 36rem; }
+.portal-entry { margin-left: auto; }
+.portal-entry label { display: block; color: rgba(255, 255, 255, 0.86); font-size: 0.92rem;
+  text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; margin-bottom: 0.45rem; }
+.portal-fields { display: flex; gap: 0.6rem; }
+.portal-entry input { width: 16.6rem; height: 2.77rem; padding: 0 0.85rem; font-size: 1.15rem;
+  color: #212529; background: #fff; border: 1px solid #fff; border-radius: 2px; }
+.portal-entry input::placeholder { color: #a9a49d; }
+.portal-entry button { height: 2.77rem; padding: 0 1.5rem; font-weight: 700; font-size: 1.04rem;
+  font-family: "Montserrat", -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #c9660a; background: #fff; border: 1px solid #fff; border-radius: 2px; cursor: pointer; }
+.portal-entry button:hover { background: #1a252f; border-color: #1a252f; color: #fff; }
+.portal-hint { color: rgba(255, 255, 255, 0.78); font-size: 0.92rem; margin-top: 0.55rem; }
+
+.portal-cols { display: flex; gap: 2.92rem; padding-top: 2.15rem; padding-bottom: 0.5rem; }
+.portal-rail { width: 16.9rem; flex-shrink: 0; position: sticky; top: 1.2rem; align-self: flex-start; }
+.portal-cap { font-size: 0.885rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: #8a9099; font-weight: 600; margin-bottom: 0.7rem; }
+.portal-jump { display: flex; flex-direction: column; margin-bottom: 2rem; }
+.portal-jump a { display: flex; padding: 0.46rem 0.77rem; font-size: 1.08rem; color: #212529;
+  border-left: 2px solid #eae7e2; text-decoration: none; }
+.portal-jump a:hover { border-left-color: #d16a0a; color: #a85406; background: #fdf7f0; }
+.portal-jump span { margin-left: auto; color: #a9a49d; font-size: 0.96rem; }
+.portal-facts { border-top: 1px solid #e6e4e0; padding-top: 1rem; }
+.portal-facts div { display: flex; align-items: baseline; font-size: 1rem; color: #5a6068;
+  margin-bottom: 0.7rem; }
+.portal-facts b { font-family: "Montserrat", -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1.15rem; color: #d16a0a; margin-right: 0.6rem; }
+
+.portal-main { flex-grow: 1; min-width: 0; }
+.portal-group { margin-bottom: 1.85rem; }
+.portal-group-head { display: flex; align-items: baseline; padding-bottom: 0.54rem;
+  border-bottom: 2px solid #d16a0a; margin-bottom: 0.3rem; }
+.portal-group-head h2 { font-size: 1.31rem; text-transform: none; margin: 0; }
+.portal-group-head span { font-size: 1rem; color: #8a9099; margin-left: auto; }
+.portal-row { display: flex; align-items: center; gap: 1.08rem; padding: 0.85rem 0.92rem 0.85rem 0.77rem;
+  border-bottom: 1px solid #f2f0ec; border-radius: 2px; text-decoration: none; color: inherit;
+  transition: background 0.12s, box-shadow 0.12s; }
+.portal-row:hover { background: #fff; box-shadow: 0 2px 9px rgba(0, 0, 0, 0.1);
+  border-bottom-color: transparent; text-decoration: none; }
+.portal-ico { width: 2.3rem; height: 2.3rem; flex-shrink: 0; border-radius: 50%;
+  background: rgba(209, 106, 10, 0.09); color: #d16a0a;
+  display: flex; align-items: center; justify-content: center; }
+.portal-ico svg { width: 1.3rem; height: 1.3rem; }
+.portal-text { display: block; }
+.portal-name { display: block; font-family: "Montserrat", -apple-system, "Segoe UI", Arial, sans-serif;
+  font-weight: 600; font-size: 1.19rem; line-height: 1.25; color: #212529; }
+.portal-desc { display: block; font-size: 1.04rem; color: #5a6068; margin-top: 0.15rem; }
+.portal-arrow { margin-left: auto; color: #c9c4bd; line-height: 1; }
+.portal-row:hover .portal-arrow { color: #d16a0a; }
+.portal-arrow svg { width: 1.23rem; height: 1.23rem; display: block; }
+
+/* The two columns stack under the same breakpoint the navbar collapses at, and
+   the entry field drops below the heading rather than shrinking. */
+@media (max-width: 991.98px) {
+  .portal-band-inner { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+  .portal-entry { margin-left: 0; width: 100%; }
+  .portal-entry input { flex-grow: 1; width: auto; }
+  .portal-cols { flex-direction: column; gap: 1.7rem; }
+  .portal-rail { width: 100%; position: static; }
+}

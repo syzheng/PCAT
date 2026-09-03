@@ -53,6 +53,15 @@
 
   el('mode').onchange = () => { setGenes(); draw(); };
   el('example').onclick = e => { e.preventDefault(); ac.set('CDKN2A'); draw(); };
+
+  // A gene handed over from the portal entry field (analysis.html, ?gene=). Case
+  // is normalised against the expression store so a lowercase symbol resolves;
+  // ac.set() flags in the box itself anything the picker does not carry.
+  const seed = (PCAT.param('gene') || '').trim();
+  if (seed) {
+    const u = seed.toUpperCase();
+    if (ac.set(store.genes.find(g => g.toUpperCase() === u) || seed)) draw();
+  }
   el('minSize').oninput = () => { el('minSizeVal').textContent = el('minSize').value; draw(); };
   for (const id of ['disease', 'logScale', 'noJitter']) el(id).onchange = draw;
 
